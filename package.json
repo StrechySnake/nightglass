@@ -1,0 +1,19 @@
+{
+  "name": "nightglass",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/im-fell-double-pica": "^6.0.0",
+    "@webxr-input-profiles/assets": "^1.0.20",
+    "esbuild": "^0.28.2",
+    "iwer": "^2.10.0"
+  }
+}

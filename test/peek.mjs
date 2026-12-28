@@ -1,0 +1,3 @@
+// node test/peek.mjs "<js run in page>" name [name2...] : evaluate then screenshot (dev aid)
+import { open } from './rig.mjs'; const t = await open({ q: process.env.Q || '', w: +(process.env.W || 960), h: +(process.env.HH || 600) }); console.log('load ms', t.loadMs);
+for (let i = 2; i < process.argv.length; i += 2) { try { const r = await t.ev(new Function('return (async()=>{' + process.argv[i] + '})()')); if (r !== undefined) console.log(process.argv[i + 1], JSON.stringify(r)); if (process.argv[i + 1] !== '-') await t.shot(process.argv[i + 1]); } catch (e) { console.log('ERR', e.message.slice(0, 700)); } } await t.close();
